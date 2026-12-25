@@ -1,0 +1,41 @@
+{
+  "name": "holiday-quiz",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "assets": "node assets-eyes.mjs && node assets-music.mjs && node icons.mjs",
+    "build": "npm run assets",
+    "dev": "npm run assets && PORT=${PORT:-8100} node dev.mjs"
+  },
+  "dependencies": {
+    "@iconify-json/fluent-emoji-flat": "1.2.6",
+    "@iconify-json/streamline-kameleon-color": "1.2.3",
+    "@vercel/blob": "^2.0.0",
+    "d3-geo": "3.1.2",
+    "fflate": "^0.8.2",
+    "flag-icons": "7.9.0",
+    "qrcode": "^1.5.4",
+    "tonejs-instrument-bassoon-mp3": "1.1.2",
+    "tonejs-instrument-cello-mp3": "1.1.1",
+    "tonejs-instrument-clarinet-mp3": "1.1.2",
+    "tonejs-instrument-contrabass-mp3": "^1.1.2",
+    "tonejs-instrument-flute-mp3": "1.1.2",
+    "tonejs-instrument-french-horn-mp3": "^1.1.2",
+    "tonejs-instrument-guitar-nylon-mp3": "1.1.1",
+    "tonejs-instrument-harp-mp3": "1.1.1",
+    "tonejs-instrument-organ-mp3": "1.1.1",
+    "tonejs-instrument-piano-mp3": "1.1.2",
+    "tonejs-instrument-saxophone-mp3": "1.1.2",
+    "tonejs-instrument-trombone-mp3": "1.1.2",
+    "tonejs-instrument-trumpet-mp3": "1.1.2",
+    "tonejs-instrument-tuba-mp3": "1.1.2",
+    "tonejs-instrument-violin-mp3": "1.1.1",
+    "tonejs-instrument-xylophone-mp3": "1.1.2",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "description": "חידון החג הגדול: טלוויזיה, שלט וטלפונים"
+}

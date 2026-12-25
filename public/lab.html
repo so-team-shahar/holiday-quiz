@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>lab</title></head><body><div id="app"></div><script>
+// lab.html?k=frog&v=play|demo|tv|rev  בודק מודול לבד. &q={json} דורס את שאלת הדוגמה
+(async()=>{const P=new URLSearchParams(location.search),h=await(await fetch('/index.html')).text(),D=new DOMParser().parseFromString(h,'text/html');
+D.head.querySelectorAll('style,link[rel=stylesheet]').forEach(e=>document.head.append(document.importNode(e,true)));
+window.S=null;const load=s=>new Promise((r,j)=>{const e=document.createElement('script');e.src=s;e.onload=r;e.onerror=r;document.head.append(e)});
+for(const s of['ic','kit','art','sound','g-action','g-eyes','g-music','how','cards'])await load('/'+s+'.js');
+const x=document.createElement('script');x.textContent=`window.run=${run}`;document.head.append(x);window.run(P)
+async function run(P){const v=P.get('v')||'play',tv=v!=='play'&&!P.has('ph');document.body.classList.toggle('tv',tv);document.body.dataset.r=P.get('r')||3;const c=P.get('card');
+ const K=c?CARD[c]:KIND[P.get('k')],q=c?{}:{...K.sample,...JSON.parse(P.get('q')||'{}')};const app=$('#app');app.style.height='100dvh';
+ app.innerHTML=E(`<div class="main" style="overflow:hidden"><h2 class="qt">${esc(v==='demo'?(K.how||K.short):q.q||'')}</h2><div id="box" style="flex:1;min-height:0;position:relative"></div></div>`);const el=$('#box');
+ if(v==='demo'){window.stop=K.demo(el);return}
+ if(v==='tv'){window.stop=K.tv?K.tv(el,q):K.demo(el);return}
+ if(v==='rev'){K.rev?.(el,q,window.RES||K.sampleRes||{},window.PL||K.samplePl||{});return}
+ const t0=Date.now(),done=x=>{if(window.result!==undefined)return;window.result=x;clearInterval(iv);G.stop?.();el.innerHTML='<h1 id="res" style="font-size:4em;text-align:center">'+JSON.stringify(x)+'</h1>'};
+ const ctx={end:done,left:()=>Math.max(0,q.t*1000-(Date.now()-t0)),vib:x=>navigator.vibrate?.(x),ms:()=>Date.now()-t0};window.G=K.play(el,q,ctx);const iv=setInterval(()=>{if(ctx.left()<=0)done(G.value())},100)}
+})()</script></body></html>

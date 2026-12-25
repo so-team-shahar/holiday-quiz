@@ -1,0 +1,11 @@
+node_modules/
+.vercel/
+.env*
+__pycache__/
+# נוצרים בבנייה (npm run assets)
+public/ic/
+public/fl/
+public/ins/
+public/ic.js
+public/map.json
+public/fflate.js
